@@ -66,7 +66,10 @@ function renderGrid(items) {
     const liked = getWishlist().includes(product.id);
     const likeClass = liked ? "product-like-btn liked" : "product-like-btn";
 
-    const catKey = findCategoryForProduct(product.id);
+    const activeCat = getCat();
+    const catKey = (activeCat && activeCat !== "sale" && PRODUCTS[activeCat])
+      ? activeCat
+      : findCategoryForProduct(product.id);
     const catName = catKey && PRODUCTS[catKey] ? PRODUCTS[catKey].title : "SNEAKERS";
 
     return `

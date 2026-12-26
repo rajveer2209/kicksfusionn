@@ -329,10 +329,26 @@ function renderRecommended() {
   }).join("");
 }
 
+// -------- TRENDING TICKER --------
+function renderTrendingTicker() {
+  const container = document.getElementById("ticker-content");
+  if (!container) return;
+
+  const products = getAllSearchableProducts();
+  if (products.length === 0) return;
+
+  const itemsHTML = products.map(p =>
+    `<a href="product.html?id=${p.id}" class="ticker-item">${p.name}</a><span class="ticker-dot">●</span>`
+  ).join("");
+
+  container.innerHTML = itemsHTML + itemsHTML;
+}
+
 // -------- INIT --------
 document.addEventListener("DOMContentLoaded", () => {
   initCarousel();
   setupSwipe();
   setupReveal();
+  renderTrendingTicker();
   renderRecommended();
 });

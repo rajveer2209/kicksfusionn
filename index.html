@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="snow.css" />
 </head>
 <body>
 
@@ -16,20 +17,20 @@
   <div class="announcement-bar" id="announcement-bar">
     <div class="announcement-track">
       <div class="announcement-content">
-        <span>🔥 SUMMER SALE LIVE — UP TO 40% OFF!</span>
+        <span>🔥 WINTER SALE LIVE — UP TO 40% OFF!</span>
         <span class="ann-divider">|</span>
         <span>FREE SHIPPING ON ORDERS OVER ₹5,000</span>
         <span class="ann-divider">|</span>
-        <span>🔥 SUMMER SALE LIVE — UP TO 40% OFF!</span>
+        <span>🔥 WINTER SALE LIVE — UP TO 40% OFF!</span>
         <span class="ann-divider">|</span>
         <span>FREE SHIPPING ON ORDERS OVER ₹5,000</span>
       </div>
       <div class="announcement-content">
-        <span>🔥 SUMMER SALE LIVE — UP TO 40% OFF!</span>
+        <span>🔥 WINTER SALE LIVE — UP TO 40% OFF!</span>
         <span class="ann-divider">|</span>
         <span>FREE SHIPPING ON ORDERS OVER ₹5,000</span>
         <span class="ann-divider">|</span>
-        <span>🔥 SUMMER SALE LIVE — UP TO 40% OFF!</span>
+        <span>🔥 WINTER SALE LIVE — UP TO 40% OFF!</span>
         <span class="ann-divider">|</span>
         <span>FREE SHIPPING ON ORDERS OVER ₹5,000</span>
       </div>
@@ -111,7 +112,7 @@
         <div class="slide-overlay"></div>
         <div class="slide-content">
           <span class="slide-tag">NEW ARRIVAL</span>
-          <h1>SUMMER<br/>COLLECTION 2026</h1>
+          <h1>WINTER<br/>COLLECTION 2026</h1>
           <p>The hottest drops of the season are here</p>
           <a href="#categories" class="slide-btn" id="hero-shop-btn">SHOP NOW</a>
         </div>
@@ -124,31 +125,8 @@
   <section class="trending-ticker">
     <div class="ticker-label">TRENDING NOW</div>
     <div class="ticker-track">
-      <div class="ticker-content">
-        <a href="#" class="ticker-item">Jordan 4 Retro Lakers</a>
-        <span class="ticker-dot">●</span>
-        <a href="#" class="ticker-item">New Balance 9060 Black</a>
-        <span class="ticker-dot">●</span>
-        <a href="#" class="ticker-item">Nike SB Dunk Low</a>
-        <span class="ticker-dot">●</span>
-        <a href="#" class="ticker-item">On Running Cloudtilt</a>
-        <span class="ticker-dot">●</span>
-        <a href="#" class="ticker-item">Adidas Samba OG</a>
-        <span class="ticker-dot">●</span>
-        <a href="#" class="ticker-item">Yeezy Slides Bone</a>
-        <span class="ticker-dot">●</span>
-        <a href="#" class="ticker-item">Jordan 4 Retro Lakers</a>
-        <span class="ticker-dot">●</span>
-        <a href="#" class="ticker-item">New Balance 9060 Black</a>
-        <span class="ticker-dot">●</span>
-        <a href="#" class="ticker-item">Nike SB Dunk Low</a>
-        <span class="ticker-dot">●</span>
-        <a href="#" class="ticker-item">On Running Cloudtilt</a>
-        <span class="ticker-dot">●</span>
-        <a href="#" class="ticker-item">Adidas Samba OG</a>
-        <span class="ticker-dot">●</span>
-        <a href="#" class="ticker-item">Yeezy Slides Bone</a>
-        <span class="ticker-dot">●</span>
+      <div class="ticker-content" id="ticker-content">
+        <!-- JS injects listed product names -->
       </div>
     </div>
   </section>
@@ -158,16 +136,22 @@
     <h2 class="section-title centered">SHOP BY CATEGORY</h2>
     <div class="category-grid">
       <a href="category.html?cat=sports" class="cat-block cat-animate" id="cat-sports">
-        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Sports Sneakers" loading="lazy"/>
-        <div class="cat-label">SPORTS</div>
+        <div class="cat-img-wrap">
+          <img src="sports_thumb.jpg" alt="Sports Sneakers" loading="lazy"/>
+          <div class="cat-label">SPORTS</div>
+        </div>
       </a>
       <a href="category.html?cat=lows" class="cat-block cat-animate" id="cat-lows">
-        <img src="af1_1.jpg" alt="LOWS Sneakers" loading="lazy"/>
-        <div class="cat-label">LOWS</div>
+        <div class="cat-img-wrap">
+          <img src="af1_1.jpg" alt="LOWS Sneakers" loading="lazy"/>
+          <div class="cat-label">LOWS</div>
+        </div>
       </a>
       <a href="category.html?cat=highs" class="cat-block cat-animate" id="cat-highs">
-        <img src="converse_ltd_5.jpg" alt="HIGHS Sneakers" loading="lazy"/>
-        <div class="cat-label">HIGHS</div>
+        <div class="cat-img-wrap">
+          <img src="highs_thumb.jpg" alt="HIGHS Sneakers" loading="lazy"/>
+          <div class="cat-label">HIGHS</div>
+        </div>
       </a>
     </div>
   </section>
@@ -314,5 +298,6 @@
 
   <script src="products.js"></script>
   <script src="script.js"></script>
+  <script src="snow.js"></script>
 </body>
 </html>

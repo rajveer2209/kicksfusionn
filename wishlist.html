@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="category.css" />
+  <link rel="stylesheet" href="snow.css" />
   <style>
     .empty-wishlist {
       text-align: center;
@@ -46,27 +47,6 @@
     .empty-wishlist .explore-btn:hover {
       background: var(--red);
     }
-
-    /* Heart icon in the banner */
-    .cat-hero-heart {
-      position: absolute;
-      top: 50%;
-      right: 8%;
-      transform: translateY(-50%);
-      z-index: 3;
-      opacity: 0.15;
-      animation: heartPulse 2s ease-in-out infinite;
-    }
-    .cat-hero-heart svg {
-      width: clamp(80px, 12vw, 160px);
-      height: clamp(80px, 12vw, 160px);
-      fill: #fff;
-      filter: drop-shadow(0 0 30px rgba(224, 48, 48, 0.5));
-    }
-    @keyframes heartPulse {
-      0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.15; }
-      50% { transform: translateY(-50%) scale(1.08); opacity: 0.25; }
-    }
   </style>
 </head>
 <body>
@@ -75,26 +55,26 @@
   <div class="announcement-bar" id="announcement-bar">
     <div class="announcement-track">
       <div class="announcement-content">
-        <span>🔥 SUMMER SALE LIVE — UP TO 40% OFF!</span>
+        <span>🔥 WINTER SALE LIVE — UP TO 40% OFF!</span>
         <span class="ann-divider">|</span>
         <span>FREE SHIPPING ON ORDERS OVER ₹5,000</span>
         <span class="ann-divider">|</span>
         <span>📍 STORE IN DELHI — VISIT US!</span>
         <span class="ann-divider">|</span>
-        <span>🔥 SUMMER SALE LIVE — UP TO 40% OFF!</span>
+        <span>🔥 WINTER SALE LIVE — UP TO 40% OFF!</span>
         <span class="ann-divider">|</span>
         <span>FREE SHIPPING ON ORDERS OVER ₹5,000</span>
         <span class="ann-divider">|</span>
         <span>📍 STORE IN DELHI — VISIT US!</span>
       </div>
       <div class="announcement-content">
-        <span>🔥 SUMMER SALE LIVE — UP TO 40% OFF!</span>
+        <span>🔥 WINTER SALE LIVE — UP TO 40% OFF!</span>
         <span class="ann-divider">|</span>
         <span>FREE SHIPPING ON ORDERS OVER ₹5,000</span>
         <span class="ann-divider">|</span>
         <span>📍 STORE IN DELHI — VISIT US!</span>
         <span class="ann-divider">|</span>
-        <span>🔥 SUMMER SALE LIVE — UP TO 40% OFF!</span>
+        <span>🔥 WINTER SALE LIVE — UP TO 40% OFF!</span>
         <span class="ann-divider">|</span>
         <span>FREE SHIPPING ON ORDERS OVER ₹5,000</span>
         <span class="ann-divider">|</span>
@@ -167,23 +147,21 @@
     <div class="search-results" id="search-results"></div>
   </div>
 
-  <!-- ========== WISHLIST HERO BANNER ========== -->
-  <section class="cat-hero" id="cat-hero" style="background-image: url('wishlist-banner.png');">
-    <div class="cat-hero-overlay"></div>
-    <!-- Animated Heart SVG -->
-    <div class="cat-hero-heart">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-    </div>
-    <div class="cat-hero-content">
+  <!-- ========== WISHLIST HEADER (COMPACT) ========== -->
+  <header class="cat-header" id="cat-header">
+    <div class="header-container">
       <nav class="breadcrumb" id="breadcrumb">
         <a href="index.html">Home</a>
-        <span>/</span>
+        <span class="sep">/</span>
         <span id="breadcrumb-cat">Wishlist</span>
       </nav>
-      <h1 id="cat-title">MY WISHLIST ♥</h1>
-      <p id="cat-count">0 products</p>
+      <div class="title-row">
+        <h1 id="cat-title">MY WISHLIST ♥</h1>
+        <span class="dot"></span>
+        <p id="cat-count">0 products</p>
+      </div>
     </div>
-  </section>
+  </header>
 
   <!-- ========== FILTER BAR ========== -->
   <div class="filter-bar">
@@ -271,5 +249,6 @@
 
   <script src="products.js"></script>
   <script src="wishlist.js"></script>
+  <script src="snow.js"></script>
 </body>
 </html>
