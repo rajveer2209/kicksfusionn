@@ -417,6 +417,23 @@ const PRODUCTS = {
         sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11", "UK 12"],
         description: "The Adidas Yeezy Slide in 'Bone' delivers minimalist comfort with a seamless one-piece injected EVA foam build. Designed with an ergonomic contoured footbed and a rugged sawtooth outsole for lightweight cushioning, durability, and everyday grip."
       },
+      {
+        id: 140,
+        name: "NIKE AIRFORCE 1 FULL BLACK",
+        brand: "Nike",
+        price: "₹2,500",
+        oldPrice: "₹5,500",
+        image: "nike_airforce_1_full_black_01.jpg",
+        images: [
+          "nike_airforce_1_full_black_01.jpg",
+          "nike_airforce_1_full_black_02.jpg",
+          "nike_airforce_1_full_black_03.jpg"
+        ],
+        badge: "sale",
+        material: "Smooth corrected-grain black leather upper with durably stitched overlays, perforated toe box, breathable nylon mesh tongue, metallic black AF-1 '82 lace dubrae, encapsulated full-length Nike Air-Sole cushioning, and non-marking rubber cupsole with pivot circles",
+        sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11", "UK 12"],
+        description: "The Nike Air Force 1 '07 Triple Black delivers an all-black heritage hoops silhouette built with durable stitched leather overlays, classic perforated toe box, encapsulated Nike Air cushioning, and a rugged rubber cupsole."
+      },
     ]
   },
   highs: {
