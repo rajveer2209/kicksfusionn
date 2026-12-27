@@ -1,4 +1,34 @@
 (() => {
+  // -------- Header Christmas String Lights --------
+  function initChristmasLights() {
+    const navbar = document.getElementById("navbar") || document.querySelector(".navbar");
+    if (!navbar || navbar.querySelector(".xmas-lights")) return;
+
+    const lights = document.createElement("div");
+    lights.className = "xmas-lights";
+    lights.setAttribute("aria-hidden", "true");
+
+    const colors = ["c-red", "c-gold", "c-green", "c-blue"];
+    const renderBulbs = () => {
+      const count = Math.max(16, Math.floor(window.innerWidth / 28));
+      lights.innerHTML = Array.from({ length: count }, (_, i) => {
+        const color = colors[i % colors.length];
+        const delay = ((i % 4) * 0.45).toFixed(2);
+        return `<span class="xmas-bulb ${color}" style="animation-delay:${delay}s"></span>`;
+      }).join("");
+    };
+
+    renderBulbs();
+    window.addEventListener("resize", renderBulbs);
+    navbar.appendChild(lights);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initChristmasLights);
+  } else {
+    initChristmasLights();
+  }
+
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reducedMotion) return;
 

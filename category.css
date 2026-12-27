@@ -6,8 +6,9 @@
 /* ---- Compact Category Header ---- */
 .cat-header {
   width: 100%;
-  background: #fff;
-  padding: 40px 0 20px;
+  background: #f7f7f5;
+  border-bottom: 1px solid var(--light-grey);
+  padding: 52px 0 34px;
 }
 
 .header-container {
@@ -20,8 +21,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
-  font-size: 0.7rem;
+  margin-bottom: 14px;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -45,37 +46,41 @@
 
 .title-row {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
+  align-items: center;
+  gap: 16px;
 }
 
 .title-row h1 {
-  font-size: 1.1rem;
+  font-size: clamp(2rem, 4vw, 3.25rem);
   font-weight: 900;
   color: var(--black);
-  letter-spacing: 0.2em;
+  line-height: 1;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .title-row .dot {
-  width: 4px;
-  height: 4px;
-  background: var(--light-grey);
+  width: 6px;
+  height: 6px;
+  background: var(--red);
   border-radius: 50%;
 }
 
 .title-row p {
-  font-size: 0.72rem;
-  color: var(--mid-grey);
+  font-size: 0.76rem;
+  color: var(--dark-grey);
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  padding: 7px 12px;
+  border: 1px solid var(--light-grey);
+  border-radius: 999px;
+  background: #fff;
 }
 
 /* ---- Filter Bar ---- */
 .filter-bar {
-  position: sticky;
-  top: 92px;
+  position: relative;
   z-index: 50;
   background: #fff;
   border-bottom: 1px solid var(--light-grey);
@@ -105,28 +110,43 @@
 }
 
 .sort-label {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--dark-grey);
-  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--mid-grey);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sort-label svg {
+  flex-shrink: 0;
 }
 
 .sort-select {
   font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 8px 14px;
-  border: 1px solid var(--light-grey);
-  border-radius: 4px;
-  background: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 10px 38px 10px 14px;
+  border: 1px solid #deded8;
+  border-radius: 999px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
   color: var(--black);
   cursor: pointer;
   outline: none;
-  transition: 0.3s ease;
+  appearance: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.sort-select:hover {
+  border-color: var(--black);
+  transform: translateY(-1px);
 }
 
 .sort-select:focus {
   border-color: var(--black);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
 }
 
 /* ---- Product Grid ---- */
@@ -171,6 +191,10 @@
 }
 
 @media (max-width: 768px) {
+  .cat-header { padding: 36px 0 26px; }
+  .header-container { padding: 0 24px; }
+  .title-row { flex-wrap: wrap; gap: 12px; }
+  .title-row h1 { font-size: 2rem; }
   .cat-product-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .cat-hero { height: 200px; }
   .cat-hero-content { padding: 24px; }
@@ -180,6 +204,9 @@
 }
 
 @media (max-width: 480px) {
+  .header-container { padding: 0 16px; }
+  .title-row h1 { font-size: 1.75rem; }
+  .title-row p { font-size: 0.68rem; }
   .cat-product-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .filter-container { flex-direction: column; gap: 8px; align-items: flex-start; }
 }

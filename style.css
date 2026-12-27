@@ -128,6 +128,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   margin-left: auto;
 }
 
+.nav-left-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: auto;
+}
+
 .nav-icon-btn {
   color: var(--white);
   width: 40px;
@@ -247,6 +254,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 @media (min-width: 769px) {
   .nav-links-bar { display: block; }
   .hamburger { display: none; }
+}
+
+@media (max-width: 768px) {
+  .nav-left-icons { display: none; }
 }
 
 /* ============================================

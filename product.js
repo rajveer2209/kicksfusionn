@@ -189,6 +189,8 @@ function init() {
 
   setupInteractions();
   setupShareButton();
+  renderRatingSummary(product.id);
+  setupReviewLightbox();
   renderReviews();
   renderSuggested(catKey, product.id);
 }
@@ -212,6 +214,7 @@ function setupInteractions() {
   const whatsappBtn = document.getElementById("pdp-whatsapp-btn");
 
   function updateWhatsAppLink() {
+    if (!whatsappBtn) return;
     const sizeText = selectedSize ? ` | Size: ${selectedSize}` : "";
     const msg = encodeURIComponent(
       `Hi! I'm interested in buying *${currentProduct.name}* (${currentProduct.brand}) at ${currentProduct.price}${sizeText}. Is it available?`
@@ -243,21 +246,70 @@ function setupInteractions() {
     updateWhatsAppLink();
   });
 
-  whatsappBtn.addEventListener("click", (e) => {
-    if (pdpCustomSize.value && !pdpCustomSize.checkValidity()) {
-      e.preventDefault();
-      pdpCustomSize.reportValidity();
-      return;
-    }
+  const addCartBtn = document.getElementById("pdp-add-cart-btn");
+  const buyNowBtn = document.getElementById("pdp-buy-now-btn");
+  const qtyDecBtn = document.getElementById("pdp-qty-dec");
+  const qtyIncBtn = document.getElementById("pdp-qty-inc");
+  const qtyValEl = document.getElementById("pdp-qty-value");
+  const sizeChartBtn = document.getElementById("pdp-size-chart-btn");
+  const sizeChartOverlay = document.getElementById("kf-size-chart-overlay");
+  const sizeChartClose = document.getElementById("kf-size-chart-close");
 
+  let selectedQty = 1;
+
+  if (qtyDecBtn && qtyIncBtn && qtyValEl) {
+    qtyDecBtn.addEventListener("click", () => {
+      if (selectedQty > 1) {
+        selectedQty--;
+        qtyValEl.textContent = selectedQty;
+        updateWhatsAppLink();
+      }
+    });
+    qtyIncBtn.addEventListener("click", () => {
+      if (selectedQty < 20) {
+        selectedQty++;
+        qtyValEl.textContent = selectedQty;
+        updateWhatsAppLink();
+      }
+    });
+  }
+
+  if (sizeChartBtn && sizeChartOverlay) {
+    sizeChartBtn.addEventListener("click", () => {
+      sizeChartOverlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+    });
+    const closeChart = () => {
+      sizeChartOverlay.classList.remove("open");
+      document.body.style.overflow = "";
+    };
+    if (sizeChartClose) sizeChartClose.addEventListener("click", closeChart);
+    sizeChartOverlay.addEventListener("click", (e) => {
+      if (e.target === sizeChartOverlay) closeChart();
+    });
+  }
+
+  function ensureSizeSelected() {
+    if (pdpCustomSize.value && !pdpCustomSize.checkValidity()) {
+      pdpCustomSize.reportValidity();
+      return false;
+    }
     if (!selectedSize) {
-      e.preventDefault();
       showToast("Please select a size first");
       pdpSizes.classList.add("shake");
       setTimeout(() => pdpSizes.classList.remove("shake"), 500);
-      return;
+      return false;
     }
-  });
+    return true;
+  }
+
+  if (whatsappBtn) {
+    whatsappBtn.addEventListener("click", (e) => {
+      if (!ensureSizeSelected()) {
+        e.preventDefault();
+      }
+    });
+  }
 
   updateWhatsAppLink();
 }
@@ -284,21 +336,125 @@ function setupShareButton() {
   });
 }
 
+// -------- Rating Summary (Unique per product, > 4.0) --------
+function renderRatingSummary(productId) {
+  const scoreEl = document.getElementById("rv-score-num");
+  const countEl = document.getElementById("rv-score-count");
+  const barsEl = document.getElementById("rv-bars-col");
+  if (!scoreEl || !countEl || !barsEl) return;
+
+  // Deterministic hash from productId so each product has its own consistent rating > 4.0
+  let hash = 2166136261;
+  const str = String(productId || "default");
+  for (let i = 0; i < str.length; i++) {
+    hash ^= str.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  const rand = (offset) => {
+    const x = Math.sin((hash >>> 0) + offset * 9973) * 10000;
+    return x - Math.floor(x);
+  };
+
+  // Rating between 4.2 and 4.9
+  const rating = (4.2 + rand(1) * 0.7).toFixed(1);
+  const totalReviews = Math.floor(180 + rand(2) * 2400);
+
+  // Breakdown counts skewed high to match > 4.2 rating
+  const pct5 = 0.68 + rand(3) * 0.18;
+  const pct4 = 0.10 + rand(4) * 0.12;
+  const pct3 = 0.02 + rand(5) * 0.04;
+  const pct2 = 0.01 + rand(6) * 0.02;
+  const pct1 = Math.max(0.01, 1 - (pct5 + pct4 + pct3 + pct2));
+
+  const counts = [
+    { star: 5, count: Math.round(totalReviews * pct5), pct: Math.round(pct5 * 100) },
+    { star: 4, count: Math.round(totalReviews * pct4), pct: Math.round(pct4 * 100) },
+    { star: 3, count: Math.round(totalReviews * pct3), pct: Math.round(pct3 * 100) },
+    { star: 2, count: Math.round(totalReviews * pct2), pct: Math.round(pct2 * 100) },
+    { star: 1, count: Math.round(totalReviews * pct1), pct: Math.round(pct1 * 100) },
+  ];
+
+  const formatShort = (n) => (n >= 1000 ? (n / 1000).toFixed(1) + "k" : String(n));
+
+  scoreEl.textContent = rating;
+  countEl.textContent = totalReviews >= 1000
+    ? `${(totalReviews / 1000).toFixed(1)}k+ REVIEWS`
+    : `${totalReviews} REVIEWS`;
+
+  barsEl.innerHTML = counts.map(c => `
+    <div class="rv-bar-row">
+      <span>${c.star}</span>
+      <div class="rv-bar-track"><div class="rv-bar-fill" style="width:${c.pct}%"></div></div>
+      <span class="rv-bar-count">${formatShort(c.count)}</span>
+    </div>
+  `).join("");
+}
+
+// -------- Review Photos Lightbox --------
+function setupReviewLightbox() {
+  const photos = [
+    "review_1.jpg", "review_2.jpg", "review_3.jpg", "review_4.jpg",
+    "review_5.jpg", "review_6.jpg", "review_7.jpg", "review_8.jpg"
+  ];
+  const overlay = document.getElementById("rv-lightbox-overlay");
+  const imgEl = document.getElementById("rv-lightbox-img");
+  const counterEl = document.getElementById("rv-lightbox-counter");
+  const closeBtn = document.getElementById("rv-lightbox-close");
+  const prevBtn = document.getElementById("rv-lb-prev");
+  const nextBtn = document.getElementById("rv-lb-next");
+  if (!overlay || !imgEl) return;
+
+  let currentIdx = 0;
+
+  function showPhoto(idx) {
+    currentIdx = (idx + photos.length) % photos.length;
+    imgEl.src = photos[currentIdx];
+    if (counterEl) {
+      counterEl.textContent = `Customer Review Photo (${currentIdx + 1} / ${photos.length})`;
+    }
+    overlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    overlay.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll(".rv-photo-thumb").forEach(btn => {
+    btn.addEventListener("click", () => {
+      showPhoto(parseInt(btn.dataset.idx, 10) || 0);
+    });
+  });
+
+  if (prevBtn) prevBtn.addEventListener("click", () => showPhoto(currentIdx - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => showPhoto(currentIdx + 1));
+  if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) closeLightbox();
+  });
+}
+
 // -------- Reviews --------
 function renderReviews() {
   const grid = document.getElementById("pdp-reviews-grid");
-  // Show 3 random reviews
+  const avatarColors = ["#9e3b24", "#2e7d32", "#1565c0", "#6a1b9a", "#00838f"];
   const shuffled = [...REVIEWS].sort(() => Math.random() - 0.5).slice(0, 3);
-  grid.innerHTML = shuffled.map(review => {
+  grid.innerHTML = shuffled.map((review, idx) => {
     const stars = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+    const initial = (review.name || "U").trim().charAt(0).toUpperCase();
+    const bg = avatarColors[idx % avatarColors.length];
     return `
-      <div class="pdp-review-card">
-        <div class="pdp-review-header">
-          <span class="pdp-review-name">${review.name}</span>
-          <span class="pdp-review-date">${review.date}</span>
+      <div class="rv-card">
+        <div class="rv-card-top">
+          <div class="rv-author">
+            <span class="rv-avatar" style="background:${bg};">${initial}</span>
+            <span class="rv-name">${review.name}</span>
+          </div>
+          <span class="rv-date">${review.date}</span>
         </div>
-        <div class="pdp-review-stars">${stars}</div>
-        <p class="pdp-review-text">"${review.text}"</p>
+        <div class="rv-card-stars">${stars}</div>
+        <p class="rv-text">${review.text}</p>
       </div>
     `;
   }).join("");

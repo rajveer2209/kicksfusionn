@@ -6,3 +6,77 @@
   pointer-events: none;
   z-index: 9999;
 }
+
+/* ---- Header Christmas String Lights ---- */
+.navbar {
+  position: relative;
+}
+
+.xmas-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 14px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 60;
+}
+
+.xmas-lights::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: -10px;
+  right: -10px;
+  height: 4px;
+  border-top: 1.5px solid #222;
+  border-radius: 50%;
+}
+
+.xmas-bulb {
+  position: relative;
+  width: 6px;
+  height: 8px;
+  margin-top: 3px;
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  flex-shrink: 0;
+  animation: xmasTwinkle 2.2s infinite ease-in-out;
+}
+
+.xmas-bulb::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 3px;
+  background: #222;
+  border-radius: 1.5px 1.5px 0 0;
+}
+
+.xmas-bulb.c-red    { background: #ff3b3b; box-shadow: 0 1px 6px 1px rgba(255, 59, 59, 0.7); }
+.xmas-bulb.c-gold   { background: #ffd43b; box-shadow: 0 1px 6px 1px rgba(255, 212, 59, 0.7); }
+.xmas-bulb.c-green  { background: #2ecc71; box-shadow: 0 1px 6px 1px rgba(46, 204, 113, 0.7); }
+.xmas-bulb.c-blue   { background: #38bdf8; box-shadow: 0 1px 6px 1px rgba(56, 189, 248, 0.7); }
+
+@keyframes xmasTwinkle {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.15);
+  }
+  50% {
+    opacity: 0.42;
+    filter: brightness(0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb {
+    animation: none;
+  }
+}
