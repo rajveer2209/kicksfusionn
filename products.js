@@ -550,6 +550,18 @@ const PRODUCTS = {
         sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11", "UK 12"],
         description: "The Air Jordan 4 Retro 'University Blue' wraps the classic Tinker Hatfield silhouette in genuine plush University Blue suede, accented by speckled Tech Grey wing eyelets, heel tab, and midsole details alongside visible Air-Sole heel cushioning."
       },
+      {
+        id: 139,
+        name: "AIR JORDAN 1 HIGH CUSTOM",
+        brand: "Jordan",
+        price: "₹3,200",
+        oldPrice: "₹5,500",
+        image: "air_jordan_1_high_custom_01.jpg",
+        images: ["air_jordan_1_high_custom_01.jpg", "air_jordan_1_high_custom_02.jpg"],
+        material: "Smooth white and black leather underlays with tumbled black leather Swoosh, bespoke dyed Aurora Green & blue tie-dye leather overlays, nylon tongue with Nike Air tag, encapsulated Air-Sole heel cushioning, and durable black rubber outsole",
+        sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11", "UK 12"],
+        description: "The Air Jordan 1 High Custom features a distinctive tie-dye leather treatment across the overlays paired with crisp white mid-panels, a black leather toe box, classic Wings collar branding, and encapsulated Nike Air cushioning."
+      },
     ]
   },
   sale: {
