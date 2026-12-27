@@ -120,6 +120,18 @@ const PRODUCTS = {
         sizes: ALL_SIZES, 
         description: "The adidas Yeezy Boost 350 V2 'Bone' features a monochromatic bone-white Primeknit upper with subtle tonal texture and a translucent side stripe. Its flexible sock-like construction creates a close, comfortable fit, while matching rope laces and the ribbed TPU cage keep the silhouette clean and streamlined. Full-length adidas BOOST cushioning delivers soft, responsive comfort, and the durable rubber outsole provides reliable everyday traction." 
       },
+      {
+        id: 138,
+        name: "AIR JORDAN 4 BLUE",
+        brand: "Jordan",
+        price: "₹3,000",
+        oldPrice: "₹5,500",
+        image: "air_jordan_4_blue_01.jpg",
+        images: ["air_jordan_4_blue_01.jpg", "air_jordan_4_blue_02.jpg", "air_jordan_4_blue_03.jpg"],
+        material: "Genuine plush University Blue suede upper with active nap, speckled Tech Grey cement-print TPU wing eyelets and heel tab, translucent quarter-panel mesh netting, woven Team Jordan tongue jock tag, PU foam midsole with visible Air-Sole heel unit, and herringbone rubber outsole",
+        sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11", "UK 12"],
+        description: "The Air Jordan 4 Retro 'University Blue' wraps the classic Tinker Hatfield silhouette in genuine plush University Blue suede, accented by speckled Tech Grey wing eyelets, heel tab, and midsole details alongside visible Air-Sole heel cushioning."
+      },
     ]
   },
   lows: {
@@ -525,6 +537,18 @@ const PRODUCTS = {
         material: "Premium leather and synthetic upper, textured red and black overlays, breathable textile mesh tongue, padded collar and sockliner, Nike Air cushioning, durable rubber outsole",
         sizes: ALL_SIZES,
         description: "The Air Jordan 1 Retro High OG 'Spider-Verse'—also known as the 'Next Chapter'—draws inspiration from Miles Morales and the animated Spider-Man universe. The high-top silhouette combines a white leather base with bold University Red overlays, black accents, and graphic Spider-Man-inspired details on the collar and heel. A breathable mesh tongue, padded collar, and classic Wings logo preserve the iconic Air Jordan 1 design, while the cushioned midsole and durable rubber outsole provide everyday comfort and traction."
+      },
+      {
+        id: 138,
+        name: "AIR JORDAN 4 BLUE",
+        brand: "Jordan",
+        price: "₹3,000",
+        oldPrice: "₹5,500",
+        image: "air_jordan_4_blue_01.jpg",
+        images: ["air_jordan_4_blue_01.jpg", "air_jordan_4_blue_02.jpg", "air_jordan_4_blue_03.jpg"],
+        material: "Genuine plush University Blue suede upper with active nap, speckled Tech Grey cement-print TPU wing eyelets and heel tab, translucent quarter-panel mesh netting, woven Team Jordan tongue jock tag, PU foam midsole with visible Air-Sole heel unit, and herringbone rubber outsole",
+        sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11", "UK 12"],
+        description: "The Air Jordan 4 Retro 'University Blue' wraps the classic Tinker Hatfield silhouette in genuine plush University Blue suede, accented by speckled Tech Grey wing eyelets, heel tab, and midsole details alongside visible Air-Sole heel cushioning."
       },
     ]
   },
