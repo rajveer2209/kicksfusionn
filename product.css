@@ -256,6 +256,45 @@
   border-color: var(--black);
 }
 
+.pdp-custom-size {
+  margin-top: 18px;
+}
+
+.pdp-custom-size-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--mid-grey);
+  letter-spacing: 0.08em;
+}
+
+.pdp-custom-size-input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 2px solid var(--light-grey);
+  border-radius: 6px;
+  background: var(--white);
+}
+
+.pdp-custom-size-input-wrap span {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+#pdp-custom-size {
+  width: 90px;
+  padding: 10px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--black);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
 /* ---- Material ---- */
 .pdp-material {
   font-size: 0.9rem;

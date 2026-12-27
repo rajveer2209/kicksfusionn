@@ -29,6 +29,7 @@ const pdpPrevBtn = document.getElementById("pdp-img-prev");
 const pdpNextBtn = document.getElementById("pdp-img-next");
 const pdpLikeBtn = document.getElementById("pdp-like-btn");
 const pdpLikeText = document.getElementById("pdp-like-text");
+const pdpCustomSize = document.getElementById("pdp-custom-size");
 
 let currentImageIndex = 0;
 
@@ -223,12 +224,32 @@ function setupInteractions() {
     btn.addEventListener("click", () => {
       pdpSizes.querySelectorAll(".pdp-size-btn").forEach(b => b.classList.remove("selected"));
       btn.classList.add("selected");
+      pdpCustomSize.value = "";
       selectedSize = btn.dataset.size;
       updateWhatsAppLink();
     });
   });
 
+  pdpCustomSize.addEventListener("input", () => {
+    const value = pdpCustomSize.value.trim();
+    if (!value) {
+      selectedSize = null;
+    } else if (pdpCustomSize.checkValidity()) {
+      pdpSizes.querySelectorAll(".pdp-size-btn").forEach(b => b.classList.remove("selected"));
+      selectedSize = `UK ${value}`;
+    } else {
+      selectedSize = null;
+    }
+    updateWhatsAppLink();
+  });
+
   whatsappBtn.addEventListener("click", (e) => {
+    if (pdpCustomSize.value && !pdpCustomSize.checkValidity()) {
+      e.preventDefault();
+      pdpCustomSize.reportValidity();
+      return;
+    }
+
     if (!selectedSize) {
       e.preventDefault();
       showToast("Please select a size first");

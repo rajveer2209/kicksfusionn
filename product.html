@@ -52,7 +52,9 @@
       <button class="hamburger" id="hamburger" aria-label="Menu">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
-      <a href="index.html" class="logo" id="logo">KICKSFUSION</a>
+      <a href="index.html" class="logo" id="logo" aria-label="KicksFusion home">
+        <img src="kicksfusion_logo.png" alt="KicksFusion" />
+      </a>
       <div class="nav-icons">
         <button class="nav-icon-btn" id="search-toggle" aria-label="Search">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -174,6 +176,13 @@
           <h3 class="pdp-label">SELECT SIZE</h3>
           <div class="pdp-sizes" id="pdp-sizes">
             <!-- JS injects size buttons -->
+          </div>
+          <div class="pdp-custom-size">
+            <label class="pdp-custom-size-label" for="pdp-custom-size">OR TYPE ANOTHER UK SIZE</label>
+            <div class="pdp-custom-size-input-wrap">
+              <span>UK</span>
+              <input type="number" id="pdp-custom-size" min="2.5" max="14" step="0.5" inputmode="decimal" placeholder="13" aria-label="Custom UK size" />
+            </div>
           </div>
         </div>
 

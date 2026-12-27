@@ -114,6 +114,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   transform: translateX(-50%);
 }
 
+.logo img {
+  display: block;
+  width: 250px;
+  height: 90px;
+  object-fit: contain;
+}
+
 .nav-icons {
   display: flex;
   align-items: center;
@@ -651,7 +658,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
   max-width: var(--max-w);
   margin: 28px auto 0;
@@ -723,6 +730,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .cat-animate:nth-child(1) { transition-delay: 0.05s; }
 .cat-animate:nth-child(2) { transition-delay: 0.2s; }
 .cat-animate:nth-child(3) { transition-delay: 0.35s; }
+.cat-animate:nth-child(4) { transition-delay: 0.5s; }
 
 /* ============================================
    PRODUCT SECTIONS
@@ -1543,7 +1551,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 @media (max-width: 480px) {
-  .logo { font-size: 1.15rem; }
+  .logo img { width: 190px; height: 70px; }
   .category-grid { grid-template-columns: 1fr 1fr; }
   .experience-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
