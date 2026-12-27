@@ -48,7 +48,7 @@ function init() {
 
 function renderGrid(items) {
   catCount.textContent = `${items.length} products`;
-  resultsCount.textContent = `Showing ${items.length} products`;
+  if (resultsCount) resultsCount.textContent = `Showing ${items.length} products`;
 
   productGrid.innerHTML = items.map(product => {
     const badgeHTML = product.badge
@@ -108,20 +108,22 @@ function parsePrice(priceStr) {
 }
 
 // -------- Sorting --------
-sortSelect.addEventListener("change", () => {
-  const val = sortSelect.value;
-  let sorted = [...currentItems];
+if (sortSelect) {
+  sortSelect.addEventListener("change", () => {
+    const val = sortSelect.value;
+    let sorted = [...currentItems];
 
-  if (val === "price-low") {
-    sorted.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
-  } else if (val === "price-high") {
-    sorted.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
-  } else if (val === "name-az") {
-    sorted.sort((a, b) => a.name.localeCompare(b.name));
-  }
+    if (val === "price-low") {
+      sorted.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
+    } else if (val === "price-high") {
+      sorted.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
+    } else if (val === "name-az") {
+      sorted.sort((a, b) => a.name.localeCompare(b.name));
+    }
 
-  renderGrid(sorted);
-});
+    renderGrid(sorted);
+  });
+}
 
 // -------- Cart --------
 function addToCart(name) {
