@@ -385,6 +385,26 @@ const PRODUCTS = {
         sizes: ALL_SIZES,
         description: "The Tiffany & Co. x Nike Air Force 1 Low 1837 brings luxury jewellery styling to the iconic Air Force 1 silhouette. A rich black suede upper is accented by a vivid Tiffany Blue leather Swoosh, while co-branded details and the signature silver-tone 1837 lace tag give the pair its distinctive collaborative identity. The low-cut padded collar and perforated toe box keep the classic Air Force 1 profile comfortable and breathable, with encapsulated Nike Air cushioning and a durable rubber outsole supporting everyday wear."
       },
+      {
+        id: 137,
+        name: "ADIDAS YEEZY SLIDES",
+        brand: "Adidas",
+        price: "₹1,500",
+        oldPrice: "₹3,000",
+        image: "yeezy_slide_01.jpg",
+        images: [
+          "yeezy_slide_01.jpg",
+          "yeezy_slide_02.jpg",
+          "yeezy_slide_03.jpg",
+          "yeezy_slide_04.jpg",
+          "yeezy_slide_05.jpg",
+          "yeezy_slide_06.jpg"
+        ],
+        badge: "sale",
+        material: "One-piece injected EVA foam construction (no stitching or glue), soft contoured footbed for immediate step-in comfort, ultra-lightweight waterproof closed-cell build, and strategic sawtooth grooved outsole for traction and shock absorption" ,
+        sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11", "UK 12"],
+        description: "The Adidas Yeezy Slide in 'Bone' delivers minimalist comfort with a seamless one-piece injected EVA foam build. Designed with an ergonomic contoured footbed and a rugged sawtooth outsole for lightweight cushioning, durability, and everyday grip."
+      },
     ]
   },
   highs: {
