@@ -588,15 +588,31 @@ const PRODUCTS = {
   }
 };
 
-// Sale — include every product priced below ₹3,000.
+// Load custom products added via Admin Dashboard (localStorage)
+(function loadCustomProducts() {
+  try {
+    const custom = JSON.parse(localStorage.getItem("kf_custom_products") || "[]");
+    if (!Array.isArray(custom)) return;
+    for (const p of custom) {
+      const cats = Array.isArray(p.categories) && p.categories.length ? p.categories : ["lows"];
+      for (const catKey of cats) {
+        if (PRODUCTS[catKey] && !PRODUCTS[catKey].items.some(item => item.id === p.id)) {
+          PRODUCTS[catKey].items.push(p);
+        }
+      }
+    }
+  } catch (e) {}
+})();
+
+// Sale — include every product priced below ₹3,000 or tagged as sale.
 (function populateSale() {
   const seen = new Set(PRODUCTS.sale.items.map(p => p.id));
   for (const [key, cat] of Object.entries(PRODUCTS)) {
     if (key === "sale") continue;
     for (const p of cat.items) {
-      const price = parseInt(p.price.replace(/[^\d]/g, ""), 10);
-      if (price < 3000 && !seen.has(p.id)) {
-        p.badge = "sale";
+      const price = parseInt(String(p.price || "0").replace(/[^\d]/g, ""), 10);
+      if ((price < 3000 || p.badge === "sale") && !seen.has(p.id)) {
+        if (!p.badge) p.badge = "sale";
         seen.add(p.id);
         PRODUCTS.sale.items.push(p);
       }

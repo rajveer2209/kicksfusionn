@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KicksFusion — Admin Product Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- Admin Password Gate -->
+  <div class="admin-login-overlay" id="admin-login-overlay">
+    <form class="admin-login-card" id="admin-login-form">
+      <div class="admin-login-logo">KICKSFUSION</div>
+      <h2>Admin Dashboard Login</h2>
+      <p>Enter your admin password to manage products.</p>
+      <input type="password" id="admin-password-input" placeholder="Enter password" required autocomplete="current-password" />
+      <div class="admin-login-error" id="admin-login-error"></div>
+      <button type="submit" class="admin-btn-primary" style="width:100%;">Unlock Dashboard</button>
+    </form>
+  </div>
+
+  <header class="admin-header">
+    <div class="admin-header-left">
+      <a href="index.html" class="admin-logo">KICKSFUSION</a>
+      <span class="admin-badge">Product Admin</span>
+    </div>
+    <div class="admin-header-actions">
+      <button type="button" class="admin-header-btn" id="export-products-btn">Download products.js</button>
+      <button type="button" class="admin-header-btn" id="admin-logout-btn">Logout</button>
+      <a href="index.html" class="admin-header-btn">← Store</a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- Summary Stats -->
+    <section class="admin-stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Catalog Products</div>
+        <div class="stat-value" id="stat-total-catalog">0</div>
+      </div>
+      <div class="stat-card highlight">
+        <div class="stat-label">Added via Dashboard</div>
+        <div class="stat-value" id="stat-custom-count">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Lows / Highs / Sports</div>
+        <div class="stat-value" id="stat-cats-breakdown">0 / 0 / 0</div>
+      </div>
+    </section>
+
+    <div class="admin-grid">
+      <!-- Left: Add New Product Form -->
+      <section class="admin-card">
+        <div class="admin-card-header">
+          <h2>Add New Product</h2>
+          <span class="admin-hint">New products automatically appear in selected categories &amp; "You May Also Like" footer recommendations</span>
+        </div>
+
+        <form id="add-product-form" class="admin-form">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="prod-name">Product Name *</label>
+              <input type="text" id="prod-name" required placeholder="e.g. AIR JORDAN 4 RETRO MILITARY" />
+            </div>
+            <div class="form-group">
+              <label for="prod-brand">Brand *</label>
+              <input type="text" id="prod-brand" required placeholder="e.g. Jordan, Nike, Adidas" value="Nike" />
+            </div>
+          </div>
+
+          <!-- Category Selection -->
+          <div class="form-group">
+            <label>Category Selection * <span class="label-sub">(choose one or more)</span></label>
+            <div class="chip-group" id="cat-chips">
+              <label class="chip-check"><input type="checkbox" name="category" value="sports" /><span>Sports</span></label>
+              <label class="chip-check"><input type="checkbox" name="category" value="lows" checked /><span>Lows</span></label>
+              <label class="chip-check"><input type="checkbox" name="category" value="highs" /><span>Highs</span></label>
+              <label class="chip-check"><input type="checkbox" name="category" value="sale" /><span>Sale</span></label>
+            </div>
+          </div>
+
+          <!-- Tag / Badge Selection -->
+          <div class="form-group">
+            <label>Tag Selection</label>
+            <div class="chip-group" id="tag-chips">
+              <label class="chip-radio"><input type="radio" name="badge" value="" checked /><span>None</span></label>
+              <label class="chip-radio"><input type="radio" name="badge" value="sale" /><span>Sale</span></label>
+              <label class="chip-radio"><input type="radio" name="badge" value="new" /><span>New</span></label>
+              <label class="chip-radio"><input type="radio" name="badge" value="hot" /><span>Hot</span></label>
+              <label class="chip-radio"><input type="radio" name="badge" value="exclusive" /><span>Exclusive</span></label>
+            </div>
+          </div>
+
+          <!-- Old & Offered Pricing -->
+          <div class="form-row-3">
+            <div class="form-group">
+              <label for="prod-old-price">Old Price (MRP ₹)</label>
+              <input type="number" id="prod-old-price" min="0" step="50" placeholder="5500" />
+            </div>
+            <div class="form-group">
+              <label for="prod-price">Offered Price (₹) *</label>
+              <input type="number" id="prod-price" min="1" step="50" required placeholder="2800" />
+            </div>
+            <div class="form-group">
+              <label>Discount Preview</label>
+              <div class="discount-preview" id="discount-preview">—</div>
+            </div>
+          </div>
+
+          <!-- Sizes Selection -->
+          <div class="form-group">
+            <div class="label-row">
+              <label>Available Sizes (UK) *</label>
+              <div class="size-quick-btns">
+                <button type="button" class="mini-btn" id="sizes-6-12">UK 6–12</button>
+                <button type="button" class="mini-btn" id="sizes-all">All</button>
+                <button type="button" class="mini-btn" id="sizes-clear">Clear</button>
+              </div>
+            </div>
+            <div class="chip-group" id="size-chips"></div>
+          </div>
+
+          <!-- Product Images -->
+          <div class="form-group">
+            <label>Product Images * <span class="label-sub">(upload files or paste image URLs)</span></label>
+            <div class="upload-box">
+              <input type="file" id="prod-images-file" accept="image/*" multiple />
+              <div class="upload-box-text">Click to upload sneaker photos (JPG, PNG, WEBP) — multiple allowed</div>
+            </div>
+            <div class="url-add-row">
+              <input type="text" id="prod-image-url" placeholder="Or paste image filename / URL (e.g. shoe_01.jpg or https://...)" />
+              <button type="button" class="admin-btn-secondary" id="add-image-url-btn">Add URL</button>
+            </div>
+            <div class="image-preview-grid" id="image-preview-grid"></div>
+          </div>
+
+          <!-- Material & Quality -->
+          <div class="form-group">
+            <label for="prod-material">Material &amp; Quality *</label>
+            <textarea id="prod-material" rows="3" required placeholder="e.g. Premium tumbled leather upper, breathable perforated toe box, padded collar, encapsulated Air cushioning, durable rubber outsole"></textarea>
+          </div>
+
+          <button type="submit" class="admin-btn-primary">Add Product to Store</button>
+        </form>
+      </section>
+
+      <!-- Right: Custom Added Products List -->
+      <section class="admin-card">
+        <div class="admin-card-header">
+          <h2>Added Products (<span id="custom-list-count">0</span>)</h2>
+          <span class="admin-hint">Prioritized in "You May Also Like" footer on every product page</span>
+        </div>
+        <div class="custom-products-list" id="custom-products-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast">
+    <span class="toast-msg" id="toast-msg"></span>
+  </div>
+
+  <script src="products.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

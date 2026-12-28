@@ -477,8 +477,16 @@ function renderSuggested(catKey, currentId) {
     }
   }
 
-  // Shuffle and pick up to 4
-  const picks = allProducts.sort(() => Math.random() - 0.5).slice(0, 4);
+  // Prioritize newly added custom products in "You May Also Like" footer recommendations
+  let customIds = new Set();
+  try {
+    const custom = JSON.parse(localStorage.getItem("kf_custom_products") || "[]");
+    customIds = new Set(custom.map(c => c.id));
+  } catch (e) {}
+
+  const customPicks = allProducts.filter(p => customIds.has(p.id));
+  const regularPicks = allProducts.filter(p => !customIds.has(p.id)).sort(() => Math.random() - 0.5);
+  const picks = [...customPicks, ...regularPicks].slice(0, 4);
 
   if (picks.length === 0) {
     grid.innerHTML = `<p style="color:var(--mid-grey);text-align:center;padding:20px;">No other products yet.</p>`;
