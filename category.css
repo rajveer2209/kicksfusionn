@@ -48,6 +48,48 @@
   display: flex;
   align-items: center;
   gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cat-header-filter {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid var(--light-grey);
+  border-radius: 999px;
+  padding: 5px 14px;
+}
+
+.cat-header-filter .sort-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--black);
+  cursor: pointer;
+}
+
+.cat-header-filter .sort-select {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--dark-grey);
+  outline: none;
+  cursor: pointer;
+  padding-right: 4px;
+}
+
+@media (max-width: 600px) {
+  .cat-header-filter {
+    margin-left: 0;
+  }
 }
 
 .title-row h1 {

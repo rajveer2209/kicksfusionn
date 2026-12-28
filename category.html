@@ -130,6 +130,18 @@
         <h1 id="cat-title">CATEGORY</h1>
         <span class="dot"></span>
         <p id="cat-count">0 products</p>
+        <div class="cat-header-filter">
+          <label class="sort-label" for="sort-select">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            <span>Filter</span>
+          </label>
+          <select class="sort-select" id="sort-select" aria-label="Filter and sort products">
+            <option value="default">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name-az">Name: A-Z</option>
+          </select>
+        </div>
       </div>
     </div>
   </header>
