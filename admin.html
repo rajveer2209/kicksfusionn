@@ -57,7 +57,7 @@
       <!-- Left: Add New Product Form -->
       <section class="admin-card">
         <div class="admin-card-header">
-          <h2>Add New Product</h2>
+          <h2 id="form-heading">Add New Product</h2>
           <span class="admin-hint">New products automatically appear in selected categories &amp; "You May Also Like" footer recommendations</span>
         </div>
 
@@ -145,7 +145,10 @@
             <textarea id="prod-material" rows="3" required placeholder="e.g. Premium tumbled leather upper, breathable perforated toe box, padded collar, encapsulated Air cushioning, durable rubber outsole"></textarea>
           </div>
 
-          <button type="submit" class="admin-btn-primary">Add Product to Store</button>
+          <div class="form-submit-row">
+            <button type="submit" class="admin-btn-primary" id="submit-product-btn" style="flex:1;">Add Product to Store</button>
+            <button type="button" class="admin-btn-secondary" id="cancel-edit-btn" style="display:none;height:45px;">Cancel Edit</button>
+          </div>
         </form>
       </section>
 

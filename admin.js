@@ -13,6 +13,66 @@
   ];
 
   let uploadedImages = [];
+  let editingProductId = null;
+
+  function parseNumericPrice(str) {
+    return parseInt(String(str || "").replace(/[^\d]/g, ""), 10) || "";
+  }
+
+  function resetFormToAddMode() {
+    editingProductId = null;
+    document.getElementById("add-product-form").reset();
+    document.getElementById("prod-brand").value = "Nike";
+    document.getElementById("form-heading").textContent = "Add New Product";
+    document.getElementById("submit-product-btn").textContent = "Add Product to Store";
+    document.getElementById("cancel-edit-btn").style.display = "none";
+    document.querySelectorAll('#cat-chips input[name="category"]').forEach(cb => {
+      cb.checked = cb.value === "lows";
+    });
+    document.querySelectorAll('#tag-chips input[name="badge"]').forEach(rb => {
+      rb.checked = rb.value === "";
+    });
+    uploadedImages = [];
+    renderImagePreviews();
+    renderSizeChips();
+    updateDiscountPreview();
+  }
+
+  function loadProductForEdit(product) {
+    editingProductId = product.id;
+    document.getElementById("form-heading").textContent = `Edit Product (#${product.id})`;
+    document.getElementById("submit-product-btn").textContent = "Save Changes";
+    document.getElementById("cancel-edit-btn").style.display = "inline-flex";
+
+    document.getElementById("prod-name").value = product.name || "";
+    document.getElementById("prod-brand").value = product.brand || "";
+    document.getElementById("prod-old-price").value = parseNumericPrice(product.oldPrice);
+    document.getElementById("prod-price").value = parseNumericPrice(product.price);
+    document.getElementById("prod-material").value = product.material || "";
+
+    const cats = product.categories || [];
+    document.querySelectorAll('#cat-chips input[name="category"]').forEach(cb => {
+      cb.checked = cats.includes(cb.value);
+    });
+
+    const badgeVal = product.badge || "";
+    document.querySelectorAll('#tag-chips input[name="badge"]').forEach(rb => {
+      rb.checked = rb.value === badgeVal;
+    });
+
+    const sizes = product.sizes || [];
+    document.querySelectorAll('#size-chips input[name="size"]').forEach(cb => {
+      cb.checked = sizes.includes(cb.value);
+    });
+
+    uploadedImages = Array.isArray(product.images) && product.images.length
+      ? [...product.images]
+      : (product.image ? [product.image] : []);
+    renderImagePreviews();
+    updateDiscountPreview();
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   function getCustomProducts() {
     try {
@@ -169,16 +229,26 @@
         </div>
         <div class="custom-item-actions">
           <a href="product.html?id=${p.id}" target="_blank" class="btn-view">View</a>
+          <button type="button" class="btn-edit" data-id="${p.id}">Edit</button>
           <button type="button" class="btn-del" data-id="${p.id}">Delete</button>
         </div>
       </div>
     `).join("");
+
+    listEl.querySelectorAll(".btn-edit").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = parseInt(btn.dataset.id, 10);
+        const target = getCustomProducts().find(p => p.id === id);
+        if (target) loadProductForEdit(target);
+      });
+    });
 
     listEl.querySelectorAll(".btn-del").forEach(btn => {
       btn.addEventListener("click", () => {
         const id = parseInt(btn.dataset.id, 10);
         const updated = getCustomProducts().filter(p => p.id !== id);
         saveCustomProducts(updated);
+        if (editingProductId === id) resetFormToAddMode();
         showToast("Product removed from dashboard.");
         renderCustomProducts();
       });
@@ -282,6 +352,7 @@
     });
 
     document.getElementById("export-products-btn").addEventListener("click", exportProductsJs);
+    document.getElementById("cancel-edit-btn").addEventListener("click", resetFormToAddMode);
 
     // Add Product Submit
     document.getElementById("add-product-form").addEventListener("submit", (e) => {
@@ -312,8 +383,8 @@
       const badge = badgeEl ? badgeEl.value : "";
       const material = document.getElementById("prod-material").value.trim();
 
-      const newProduct = {
-        id: getNextProductId(),
+      const productData = {
+        id: editingProductId !== null ? editingProductId : getNextProductId(),
         name,
         brand,
         price: formatINR(priceNum),
@@ -326,25 +397,28 @@
         categories
       };
 
+      const wasEditing = editingProductId !== null;
       try {
         const list = getCustomProducts();
-        list.unshift(newProduct);
+        if (wasEditing) {
+          const idx = list.findIndex(p => p.id === editingProductId);
+          if (idx !== -1) list[idx] = productData;
+          else list.unshift(productData);
+        } else {
+          list.unshift(productData);
+        }
         saveCustomProducts(list);
       } catch (err) {
         showToast("Storage full! Try fewer or smaller images.");
         return;
       }
 
-      // Reset form
-      e.target.reset();
-      document.getElementById("prod-brand").value = "Nike";
-      uploadedImages = [];
-      renderImagePreviews();
-      renderSizeChips();
-      updateDiscountPreview();
+      resetFormToAddMode();
       renderCustomProducts();
 
-      showToast(`"${name}" added! It is now recommended on all product pages.`);
+      showToast(wasEditing
+        ? `"${name}" updated!`
+        : `"${name}" added! It is now recommended on all product pages.`);
     });
   });
 })();
