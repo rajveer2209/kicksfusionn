@@ -153,11 +153,18 @@
         </form>
       </section>
 
-      <!-- Right: Custom Added Products List -->
+      <!-- Right: All Store Products (Old + New) -->
       <section class="admin-card">
         <div class="admin-card-header">
-          <h2>Added Products (<span id="custom-list-count">0</span>)</h2>
-          <span class="admin-hint">Prioritized in "You May Also Like" footer on every product page</span>
+          <h2>All Products (<span id="custom-list-count">0</span>)</h2>
+          <span class="admin-hint">Edit or delete any existing or newly added product</span>
+        </div>
+        <div class="admin-list-controls">
+          <input type="text" id="admin-prod-search" class="admin-list-search" placeholder="Search products by name, brand, or ID..." />
+          <div class="admin-list-tabs" id="admin-list-tabs">
+            <button type="button" class="mini-btn active" data-list-filter="all">All</button>
+            <button type="button" class="mini-btn" data-list-filter="custom">Newly Added</button>
+          </div>
         </div>
         <div class="custom-products-list" id="custom-products-list"></div>
       </section>

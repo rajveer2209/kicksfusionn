@@ -4,6 +4,7 @@
 
 (function () {
   const CUSTOM_KEY = "kf_custom_products";
+  const OVERRIDES_KEY = "kf_product_overrides";
   const ADMIN_PASS = "rajveer2209@KF";
   const AUTH_KEY = "kf_admin_auth";
 
@@ -14,6 +15,9 @@
 
   let uploadedImages = [];
   let editingProductId = null;
+  let editingIsCustom = false;
+  let listFilter = "all";
+  let listSearch = "";
 
   function parseNumericPrice(str) {
     return parseInt(String(str || "").replace(/[^\d]/g, ""), 10) || "";
@@ -21,6 +25,7 @@
 
   function resetFormToAddMode() {
     editingProductId = null;
+    editingIsCustom = false;
     document.getElementById("add-product-form").reset();
     document.getElementById("prod-brand").value = "Nike";
     document.getElementById("form-heading").textContent = "Add New Product";
@@ -40,6 +45,7 @@
 
   function loadProductForEdit(product) {
     editingProductId = product.id;
+    editingIsCustom = Boolean(product._isCustom);
     document.getElementById("form-heading").textContent = `Edit Product (#${product.id})`;
     document.getElementById("submit-product-btn").textContent = "Save Changes";
     document.getElementById("cancel-edit-btn").style.display = "inline-flex";
@@ -84,6 +90,53 @@
 
   function saveCustomProducts(list) {
     localStorage.setItem(CUSTOM_KEY, JSON.stringify(list));
+  }
+
+  function getOverrides() {
+    try {
+      return JSON.parse(localStorage.getItem(OVERRIDES_KEY) || "{}");
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveOverrides(map) {
+    localStorage.setItem(OVERRIDES_KEY, JSON.stringify(map));
+  }
+
+  function getAllEditableProducts() {
+    const custom = getCustomProducts();
+    const overrides = getOverrides();
+    const customIds = new Set(custom.map(p => p.id));
+    const map = new Map();
+
+    for (const p of custom) {
+      map.set(p.id, { ...p, _isCustom: true });
+    }
+
+    for (const catKey of ["sports", "lows", "highs"]) {
+      const items = (PRODUCTS[catKey] && PRODUCTS[catKey].items) || [];
+      for (const item of items) {
+        if (customIds.has(item.id)) continue;
+        const ov = overrides[item.id];
+        if (ov && ov._deleted) continue;
+
+        if (!map.has(item.id)) {
+          const base = ov ? { ...item, ...ov } : { ...item };
+          const cats = Array.isArray(base.categories) && base.categories.length
+            ? [...base.categories]
+            : [catKey];
+          map.set(item.id, { ...base, categories: cats, _isCustom: false });
+        } else {
+          const existing = map.get(item.id);
+          if (!ov || !Array.isArray(ov.categories)) {
+            if (!existing.categories.includes(catKey)) existing.categories.push(catKey);
+          }
+        }
+      }
+    }
+
+    return Array.from(map.values());
   }
 
   function formatINR(num) {
@@ -186,40 +239,45 @@
 
   function updateStats() {
     const custom = getCustomProducts();
-    const sportsCount = PRODUCTS.sports.items.length + custom.filter(p => p.categories.includes("sports")).length;
-    const lowsCount = PRODUCTS.lows.items.length + custom.filter(p => p.categories.includes("lows")).length;
-    const highsCount = PRODUCTS.highs.items.length + custom.filter(p => p.categories.includes("highs")).length;
+    const all = getAllEditableProducts();
+    const sportsCount = all.filter(p => (p.categories || []).includes("sports")).length;
+    const lowsCount = all.filter(p => (p.categories || []).includes("lows")).length;
+    const highsCount = all.filter(p => (p.categories || []).includes("highs")).length;
 
-    const uniqueIds = new Set();
-    for (const [k, cat] of Object.entries(PRODUCTS)) {
-      if (k === "sale") continue;
-      cat.items.forEach(p => uniqueIds.add(p.id));
-    }
-    custom.forEach(p => uniqueIds.add(p.id));
-
-    document.getElementById("stat-total-catalog").textContent = uniqueIds.size;
+    document.getElementById("stat-total-catalog").textContent = all.length;
     document.getElementById("stat-custom-count").textContent = custom.length;
     document.getElementById("stat-cats-breakdown").textContent = `${lowsCount} / ${highsCount} / ${sportsCount}`;
-    document.getElementById("custom-list-count").textContent = custom.length;
+    document.getElementById("custom-list-count").textContent = all.length;
   }
 
   function renderCustomProducts() {
     const listEl = document.getElementById("custom-products-list");
-    const custom = getCustomProducts();
+    const all = getAllEditableProducts();
     updateStats();
 
-    if (!custom.length) {
-      listEl.innerHTML = `<div class="custom-empty">No products added yet.<br/>Use the form on the left to add your first sneaker.</div>`;
+    const q = listSearch.trim().toLowerCase();
+    const filtered = all.filter(p => {
+      if (listFilter === "custom" && !p._isCustom) return false;
+      if (!q) return true;
+      return (
+        (p.name || "").toLowerCase().includes(q) ||
+        (p.brand || "").toLowerCase().includes(q) ||
+        String(p.id).includes(q)
+      );
+    });
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="custom-empty">No matching products found.</div>`;
       return;
     }
 
-    listEl.innerHTML = custom.map(p => `
+    listEl.innerHTML = filtered.map(p => `
       <div class="custom-item-card">
         <img class="custom-item-img" src="${p.image}" alt="${p.name}" />
         <div class="custom-item-info">
-          <div class="custom-item-name">${p.name}</div>
+          <div class="custom-item-name">${p.name} ${p._isCustom ? `<span style="font-size:0.65rem;background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:999px;margin-left:4px;">NEW</span>` : ""}</div>
           <div class="custom-item-meta">
-            ${p.brand} · ${(p.categories || []).join(", ").toUpperCase()}
+            #${p.id} · ${p.brand} · ${(p.categories || []).join(", ").toUpperCase()}
             ${p.badge ? ` · Tag: ${p.badge.toUpperCase()}` : ""}
           </div>
           <div class="custom-item-price">
@@ -238,7 +296,7 @@
     listEl.querySelectorAll(".btn-edit").forEach(btn => {
       btn.addEventListener("click", () => {
         const id = parseInt(btn.dataset.id, 10);
-        const target = getCustomProducts().find(p => p.id === id);
+        const target = getAllEditableProducts().find(p => p.id === id);
         if (target) loadProductForEdit(target);
       });
     });
@@ -246,10 +304,16 @@
     listEl.querySelectorAll(".btn-del").forEach(btn => {
       btn.addEventListener("click", () => {
         const id = parseInt(btn.dataset.id, 10);
-        const updated = getCustomProducts().filter(p => p.id !== id);
-        saveCustomProducts(updated);
+        const target = getAllEditableProducts().find(p => p.id === id);
+        if (target && target._isCustom) {
+          saveCustomProducts(getCustomProducts().filter(p => p.id !== id));
+        } else {
+          const overrides = getOverrides();
+          overrides[id] = { _deleted: true };
+          saveOverrides(overrides);
+        }
         if (editingProductId === id) resetFormToAddMode();
-        showToast("Product removed from dashboard.");
+        showToast("Product removed from store.");
         renderCustomProducts();
       });
     });
@@ -260,7 +324,7 @@
     const custom = getCustomProducts();
     const res = await fetch("products.js?_=" + Date.now());
     let src = await res.text();
-    const marker = "// Load custom products added via Admin Dashboard (localStorage)";
+    const marker = "// Apply admin edits, deletions, and custom products from localStorage";
     const idx = src.indexOf(marker);
     if (idx === -1) throw new Error("Could not locate products.js marker.");
 
@@ -270,6 +334,25 @@
       highs: { ...PRODUCTS.highs, items: [...PRODUCTS.highs.items] },
       sale: { ...PRODUCTS.sale, items: [] }
     };
+    const overrides = getOverrides();
+    for (const [idStr, ov] of Object.entries(overrides)) {
+      const numId = parseInt(idStr, 10);
+      if (ov && ov._deleted) {
+        for (const k of ["sports", "lows", "highs"]) {
+          bakedProducts[k].items = bakedProducts[k].items.filter(i => i.id !== numId);
+        }
+      } else if (ov && Array.isArray(ov.categories)) {
+        for (const k of ["sports", "lows", "highs"]) {
+          const idxItem = bakedProducts[k].items.findIndex(i => i.id === numId);
+          if (ov.categories.includes(k)) {
+            if (idxItem !== -1) bakedProducts[k].items[idxItem] = { ...ov, id: numId };
+            else bakedProducts[k].items.push({ ...ov, id: numId });
+          } else if (idxItem !== -1) {
+            bakedProducts[k].items.splice(idxItem, 1);
+          }
+        }
+      }
+    }
     for (const p of custom) {
       const cats = Array.isArray(p.categories) && p.categories.length ? p.categories : ["lows"];
       for (const catKey of cats) {
@@ -416,6 +499,20 @@
     document.getElementById("export-products-btn").addEventListener("click", exportProductsJs);
     document.getElementById("cancel-edit-btn").addEventListener("click", resetFormToAddMode);
 
+    document.getElementById("admin-prod-search").addEventListener("input", (e) => {
+      listSearch = e.target.value;
+      renderCustomProducts();
+    });
+
+    document.querySelectorAll("#admin-list-tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#admin-list-tabs button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        listFilter = btn.dataset.listFilter;
+        renderCustomProducts();
+      });
+    });
+
     const ghOverlay = document.getElementById("github-modal-overlay");
     const ghForm = document.getElementById("github-publish-form");
     const ghTokenInput = document.getElementById("github-token-input");
@@ -497,15 +594,23 @@
 
       const wasEditing = editingProductId !== null;
       try {
-        const list = getCustomProducts();
         if (wasEditing) {
-          const idx = list.findIndex(p => p.id === editingProductId);
-          if (idx !== -1) list[idx] = productData;
-          else list.unshift(productData);
+          if (editingIsCustom) {
+            const list = getCustomProducts();
+            const idx = list.findIndex(p => p.id === editingProductId);
+            if (idx !== -1) list[idx] = productData;
+            else list.unshift(productData);
+            saveCustomProducts(list);
+          } else {
+            const overrides = getOverrides();
+            overrides[editingProductId] = productData;
+            saveOverrides(overrides);
+          }
         } else {
+          const list = getCustomProducts();
           list.unshift(productData);
+          saveCustomProducts(list);
         }
-        saveCustomProducts(list);
       } catch (err) {
         showToast("Storage full! Try fewer or smaller images.");
         return;

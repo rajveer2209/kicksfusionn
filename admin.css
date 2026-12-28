@@ -426,10 +426,45 @@
 }
 
 /* Custom Products List */
+.admin-list-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.admin-list-search {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid #d9d9d9;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  outline: none;
+}
+
+.admin-list-search:focus {
+  border-color: var(--black);
+}
+
+.admin-list-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.admin-list-tabs .mini-btn.active {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
 .custom-products-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  max-height: 760px;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 .custom-empty {

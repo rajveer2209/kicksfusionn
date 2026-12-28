@@ -1,0 +1,103 @@
+/* ==============================================
+   KICKSFUSION — Floating Shopping Music Player
+   ============================================== */
+
+.kf-music-player {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 1140;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(18, 18, 18, 0.92);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font, 'Inter', sans-serif);
+}
+
+.kf-music-toggle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.kf-music-toggle:hover {
+  transform: scale(1.08);
+}
+
+.kf-music-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.kf-music-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.kf-music-sub {
+  font-size: 0.64rem;
+  color: rgba(255, 255, 255, 0.68);
+  white-space: nowrap;
+}
+
+.kf-music-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  width: 16px;
+  justify-content: center;
+}
+
+.kf-music-eq span {
+  width: 3px;
+  height: 4px;
+  background: #25d366;
+  border-radius: 2px;
+  transition: height 0.2s ease;
+}
+
+.kf-music-player.playing .kf-music-eq span:nth-child(1) {
+  animation: kfEqBar 0.7s ease-in-out infinite alternate;
+}
+.kf-music-player.playing .kf-music-eq span:nth-child(2) {
+  animation: kfEqBar 0.55s ease-in-out 0.15s infinite alternate;
+}
+.kf-music-player.playing .kf-music-eq span:nth-child(3) {
+  animation: kfEqBar 0.8s ease-in-out 0.3s infinite alternate;
+}
+
+@keyframes kfEqBar {
+  from { height: 4px; }
+  to { height: 14px; }
+}
+
+@media (max-width: 480px) {
+  .kf-music-player {
+    left: 14px;
+    bottom: 16px;
+    padding: 7px 12px;
+  }
+  .kf-music-sub {
+    display: none;
+  }
+}
