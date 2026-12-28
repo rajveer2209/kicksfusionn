@@ -352,3 +352,10 @@ document.addEventListener("DOMContentLoaded", () => {
   renderTrendingTicker();
   renderRecommended();
 });
+
+// Sync custom products if added/edited in another tab (e.g. Admin Dashboard)
+window.addEventListener("storage", (e) => {
+  if (e.key === "kf_custom_products") {
+    window.location.reload();
+  }
+});

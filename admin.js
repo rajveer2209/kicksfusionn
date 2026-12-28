@@ -255,25 +255,87 @@
     });
   }
 
-  // Export merged products.js so store owner can commit/push to GitHub if desired
-  function exportProductsJs() {
+  // Build complete updated products.js content with custom products baked in
+  async function buildFullProductsJs() {
     const custom = getCustomProducts();
-    if (!custom.length) {
-      showToast("No custom products to export yet.");
-      return;
+    const res = await fetch("products.js?_=" + Date.now());
+    let src = await res.text();
+    const marker = "// Load custom products added via Admin Dashboard (localStorage)";
+    const idx = src.indexOf(marker);
+    if (idx === -1) throw new Error("Could not locate products.js marker.");
+
+    const bakedProducts = {
+      sports: { ...PRODUCTS.sports, items: [...PRODUCTS.sports.items] },
+      lows: { ...PRODUCTS.lows, items: [...PRODUCTS.lows.items] },
+      highs: { ...PRODUCTS.highs, items: [...PRODUCTS.highs.items] },
+      sale: { ...PRODUCTS.sale, items: [] }
+    };
+    for (const p of custom) {
+      const cats = Array.isArray(p.categories) && p.categories.length ? p.categories : ["lows"];
+      for (const catKey of cats) {
+        if (!bakedProducts[catKey]) continue;
+        const existingIdx = bakedProducts[catKey].items.findIndex(item => item.id === p.id);
+        if (existingIdx !== -1) bakedProducts[catKey].items[existingIdx] = p;
+        else bakedProducts[catKey].items.push(p);
+      }
     }
-    const snippet =
-      `/* Custom Products Added via Admin Dashboard */\n` +
-      `// Paste or merge into products.js\n` +
-      `const ADMIN_ADDED_PRODUCTS = ${JSON.stringify(custom, null, 2)};\n`;
-    const blob = new Blob([snippet], { type: "application/javascript" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "custom-products-export.js";
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast("Exported custom products!");
+    const header = `const ALL_SIZES = ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11", "UK 12"];\n\nconst PRODUCTS = ${JSON.stringify(bakedProducts, null, 2)};\n\n`;
+    return header + src.slice(idx);
+  }
+
+  // Export complete products.js so store owner can commit/push to GitHub if desired
+  async function exportProductsJs() {
+    try {
+      const fullContent = await buildFullProductsJs();
+      const blob = new Blob([fullContent], { type: "application/javascript" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "products.js";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Downloaded updated products.js!");
+    } catch (err) {
+      showToast("Export failed: " + err.message);
+    }
+  }
+
+  // Publish updated products.js directly to GitHub repo
+  async function publishToGitHub(token) {
+    const owner = "rajveer2209";
+    const repo = "kicksfusionn";
+    const path = "products.js";
+    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+
+    const fullContent = await buildFullProductsJs();
+    const getRes = await fetch(apiUrl, {
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+    });
+    if (!getRes.ok) {
+      const errData = await getRes.json().catch(() => ({}));
+      throw new Error(errData.message || `GitHub fetch failed (${getRes.status})`);
+    }
+    const fileInfo = await getRes.json();
+
+    const encoded = btoa(unescape(encodeURIComponent(fullContent)));
+    const putRes = await fetch(apiUrl, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: "Update products via KicksFusion Admin Dashboard",
+        content: encoded,
+        sha: fileInfo.sha,
+        branch: "main"
+      })
+    });
+    if (!putRes.ok) {
+      const errData = await putRes.json().catch(() => ({}));
+      throw new Error(errData.message || `GitHub push failed (${putRes.status})`);
+    }
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -353,6 +415,42 @@
 
     document.getElementById("export-products-btn").addEventListener("click", exportProductsJs);
     document.getElementById("cancel-edit-btn").addEventListener("click", resetFormToAddMode);
+
+    const ghOverlay = document.getElementById("github-modal-overlay");
+    const ghForm = document.getElementById("github-publish-form");
+    const ghTokenInput = document.getElementById("github-token-input");
+    const ghError = document.getElementById("github-publish-error");
+    const ghConfirmBtn = document.getElementById("github-confirm-btn");
+
+    document.getElementById("publish-github-btn").addEventListener("click", () => {
+      ghTokenInput.value = localStorage.getItem("kf_gh_token") || "";
+      ghError.textContent = "";
+      ghOverlay.classList.remove("hidden");
+    });
+
+    document.getElementById("github-cancel-btn").addEventListener("click", () => {
+      ghOverlay.classList.add("hidden");
+    });
+
+    ghForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const token = ghTokenInput.value.trim();
+      if (!token) return;
+      ghConfirmBtn.disabled = true;
+      ghConfirmBtn.textContent = "Publishing...";
+      ghError.textContent = "";
+      try {
+        await publishToGitHub(token);
+        localStorage.setItem("kf_gh_token", token);
+        ghOverlay.classList.add("hidden");
+        showToast("Published! Live website will update in ~30 seconds.");
+      } catch (err) {
+        ghError.textContent = err.message;
+      } finally {
+        ghConfirmBtn.disabled = false;
+        ghConfirmBtn.textContent = "Push Update";
+      }
+    });
 
     // Add Product Submit
     document.getElementById("add-product-form").addEventListener("submit", (e) => {

@@ -30,6 +30,7 @@
       <span class="admin-badge">Product Admin</span>
     </div>
     <div class="admin-header-actions">
+      <button type="button" class="admin-header-btn" id="publish-github-btn" style="background:#2e7d32;border-color:#2e7d32;">Publish to Live Website</button>
       <button type="button" class="admin-header-btn" id="export-products-btn">Download products.js</button>
       <button type="button" class="admin-header-btn" id="admin-logout-btn">Logout</button>
       <a href="index.html" class="admin-header-btn">← Store</a>
@@ -100,11 +101,11 @@
           <div class="form-row-3">
             <div class="form-group">
               <label for="prod-old-price">Old Price (MRP ₹)</label>
-              <input type="number" id="prod-old-price" min="0" step="50" placeholder="5500" />
+              <input type="number" id="prod-old-price" min="0" step="1" placeholder="5500" />
             </div>
             <div class="form-group">
               <label for="prod-price">Offered Price (₹) *</label>
-              <input type="number" id="prod-price" min="1" step="50" required placeholder="2800" />
+              <input type="number" id="prod-price" min="1" step="1" required placeholder="2500" />
             </div>
             <div class="form-group">
               <label>Discount Preview</label>
@@ -162,6 +163,21 @@
       </section>
     </div>
   </main>
+
+  <!-- GitHub Publish Modal -->
+  <div class="admin-login-overlay hidden" id="github-modal-overlay">
+    <form class="admin-login-card" id="github-publish-form" style="text-align:left;">
+      <h2 style="margin-bottom:6px;">Publish to Live Website</h2>
+      <p style="margin-bottom:14px;">Pushes your added/edited products directly to <strong>rajveer2209/kicksfusionn</strong> (<code>products.js</code>) so all visitors see them on the main website.</p>
+      <label style="display:block;font-size:0.72rem;font-weight:700;text-transform:uppercase;margin-bottom:4px;">GitHub Personal Access Token</label>
+      <input type="password" id="github-token-input" placeholder="ghp_... or github_pat_..." required />
+      <div class="admin-login-error" id="github-publish-error"></div>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <button type="submit" class="admin-btn-primary" id="github-confirm-btn" style="flex:1;">Push Update</button>
+        <button type="button" class="admin-btn-secondary" id="github-cancel-btn">Cancel</button>
+      </div>
+    </form>
+  </div>
 
   <div class="toast" id="toast">
     <span class="toast-msg" id="toast-msg"></span>
