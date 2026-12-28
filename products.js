@@ -384,7 +384,7 @@ const PRODUCTS = {
           "af1_4.jpg",
           "af1_5.jpg"
         ],
-        "badge": "exclusive",
+        "badge": "sale",
         "material": "Full-grain leather upper, Nike Air cushioning, pivoting rubber outsole",
         "sizes": [
           "UK 6",
@@ -1010,7 +1010,7 @@ const PRODUCTS = {
           "converse_ltd_4.jpg",
           "converse_ltd_5.jpg"
         ],
-        "badge": "exclusive",
+        "badge": "sale",
         "material": "Premium heavy-grade wave canvas upper, gradient blue tones, OrthoLite cushioning for comfort, heritage license plate",
         "sizes": [
           "UK 6",
@@ -1022,7 +1022,8 @@ const PRODUCTS = {
           "UK 12"
         ],
         "categories": [
-          "highs"
+          "highs",
+          "sale"
         ]
       },
       {
@@ -1142,7 +1143,7 @@ const PRODUCTS = {
           "converse_chuck_70_05.jpg",
           "converse_chuck_70_06.jpg"
         ],
-        "badge": "exclusive",
+        "badge": "sale",
         "material": "Black premium canvas upper, cream cotton laces, reinforced rubber toe cap, cushioned insole, vulcanized rubber outsole with diamond-pattern tread",
         "sizes": [
           "UK 6",
@@ -1154,7 +1155,8 @@ const PRODUCTS = {
           "UK 12"
         ],
         "categories": [
-          "highs"
+          "highs",
+          "sale"
         ]
       },
       {
